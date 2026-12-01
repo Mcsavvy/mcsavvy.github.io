@@ -1,5 +1,5 @@
 // Server-side validation for the website programme application.
-// Field names match the JSON the form in public/free-websites/index.html sends.
+// Field names match the JSON the form in public/community/index.html sends.
 
 export type Application = {
   business: string

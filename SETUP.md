@@ -1,7 +1,7 @@
 # Setup: website programme application API
 
-The page lives at `public/free-websites/` and is served as-is at `/free-websites/`. It is the registration page for the free website programme.
-The form posts JSON to `POST /api/free-websites/apply` (`api/free-websites/apply.ts`), which validates it
+The page lives at `public/community/` and is served as-is at `/community/`. It is the registration page for the free website programme, for the Business and Career Community. The original `/free-websites/` page is untouched.
+The form posts JSON to `POST /api/community/apply` (`api/community/apply.ts`), which validates it
 (required fields, WhatsApp at least 10 digits, `agree === "yes"`, honeypot, per-IP rate limit) and creates a
 record in PocketBase. PocketBase emails you. If the save fails, the visitor sees the WhatsApp fallback and
 the full application is logged in the Vercel function logs.
@@ -85,18 +85,18 @@ The function has an in-memory limit of 5 applications per IP per 10 minutes, per
 double-submits and casual spam but not a determined bot. Anyone who learns the secret could also post
 straight to PocketBase, so keep it out of the repo and rotate it (change it in the rule and in Vercel) if it leaks.
 On the Pro plan, add a Firewall rule: **Project > Firewall > Add rule**, if **Request path** equals
-`/api/free-websites/apply` and **Method** equals `POST`, then **Rate limit** 5 requests per 10 minutes per IP.
+`/api/community/apply` and **Method** equals `POST`, then **Rate limit** 5 requests per 10 minutes per IP.
 
 ## 5. Test it
 
 After redeploying with the variables set:
 
-1. Open the preview URL `/free-websites/`, fill the form, submit.
+1. Open the preview URL `/community/`, fill the form, submit.
 2. Check: a new record in `website_applications` and the email.
 3. Or from a terminal (replace the host):
 
 ```sh
-curl -sS -X POST https://<preview-host>/api/free-websites/apply \
+curl -sS -X POST https://<preview-host>/api/community/apply \
   -H 'Content-Type: application/json' \
   -d '{"business":"Test Co","type":"Food and drink","what":"Bread","city":"Lagos","years":"1 to 3 years","team":"Just me","customers":"20 to 100","sixmonths":"More orders","help":"Easier ordering","found":"Instagram","domain":"","pages":"One page","budget":"Let us talk first","content":"Yes, ready","name":"Test","whatsapp":"08031234567","email":"","referral":"","agree":"yes"}'
 # {"ok":true}
@@ -107,7 +107,7 @@ Vercel, or a protection-bypass token for curl. Delete test records afterwards.
 
 ## Troubleshooting
 
-Vercel > Deployments > (deployment) > Logs, filter for `[free-websites]`.
+Vercel > Deployments > (deployment) > Logs, filter for `[community]`.
 
 | Log line | Cause |
 | --- | --- |
@@ -120,17 +120,17 @@ Vercel > Deployments > (deployment) > Logs, filter for `[free-websites]`.
 
 ## Local development
 
-- `npm run dev` serves the page at <http://localhost:5173/free-websites/>. The API does not run under plain Vite.
+- `npm run dev` serves the page at <http://localhost:5173/community/>. The API does not run under plain Vite.
 - `vercel dev` runs the page and the function together. Put values in `.env.local` (see `.env.example`).
 - `npm test` runs the API tests.
 
 ## Changing the form
 
-Field names are the contract between `public/free-websites/index.html`, `api/_lib/validate.ts`,
+Field names are the contract between `public/community/index.html`, `api/_lib/validate.ts`,
 `api/_lib/pocketbase.ts` (`toRecord`), the PocketBase collection, and the email hook. Change them together,
 and update the tests. The honeypot input is named `hp_url`. Keep it hidden and empty.
 
 ## Programme settings you will change by hand
 
-- **Free slots left.** `SLOTS_LEFT` at the top of the script in `public/free-websites/index.html`. At 0 the page switches to the regular offer.
+- **Free slots left.** `SLOTS_LEFT` at the top of the script in `public/community/index.html`. At 0 the page switches to the regular offer.
 - **Closing applications.** Set `FORCE_CLOSED = true` in `api/_lib/closed.ts` and add `class="closed"` to `<html>` in the page.

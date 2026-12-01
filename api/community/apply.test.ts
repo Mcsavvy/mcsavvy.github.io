@@ -60,7 +60,7 @@ beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
-describe('POST /api/free-websites/apply', () => {
+describe('POST /api/community/apply', () => {
   it('saves a valid application to PocketBase', async () => {
     const r = await call()
     expect(r.status).toBe(200)
