@@ -9,16 +9,22 @@ vi.mock('../_lib/closed.js', () => ({ isClosed }))
 const { default: handler } = await import('./apply')
 
 const body = {
-  business: 'Acme',
+  business: "Bímpé's Bakehouse",
   type: 'Food and drink',
-  what: 'Bread',
-  city: 'Lagos',
-  goal: 'Bookings',
-  worth: '',
+  what: 'Fresh bread in Surulere',
+  city: 'Surulere, Lagos',
+  years: '1 to 3 years',
+  team: 'Just me',
+  customers: '20 to 100',
+  sixmonths: 'Supply two cafés and take cake orders for weddings.',
+  help: 'People could see the cakes and order without messaging five times.',
+  found: 'Instagram, WhatsApp',
+  domain: 'Free address is fine',
+  pages: 'One page',
+  budget: 'Up to N50,000, if it is worth it',
   content: 'Yes, ready',
-  domain: '',
-  name: 'Bimpe',
-  whatsapp: '08031234567',
+  name: 'Bimpe A',
+  whatsapp: '0803 123 4567',
   email: '',
   referral: '',
   agree: 'yes',
@@ -59,14 +65,14 @@ describe('POST /api/free-websites/apply', () => {
     const r = await call()
     expect(r.status).toBe(200)
     expect(createApplication).toHaveBeenCalledOnce()
-    expect(createApplication.mock.calls[0][0]).toMatchObject({ business: 'Acme', agree: 'yes' })
+    expect(createApplication.mock.calls[0][0]).toMatchObject({ business: "Bímpé's Bakehouse", agree: 'yes' })
   })
 
   it('returns 502 and logs the payload when the save fails', async () => {
     createApplication.mockRejectedValue(new Error('PocketBase 403'))
     const r = await call()
     expect(r.status).toBe(502)
-    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('NOT saved'), expect.stringContaining('Acme'))
+    expect(console.error).toHaveBeenCalledWith(expect.stringContaining('NOT saved'), expect.stringContaining('Bakehouse'))
   })
 
   it('fakes success for honeypot hits and stores nothing', async () => {

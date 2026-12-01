@@ -5,11 +5,17 @@ const good = {
   business: "Bímpé's Bakehouse",
   type: 'Food and drink',
   what: 'Fresh bread in Surulere',
-  city: 'Lagos',
-  goal: 'Bookings',
-  worth: '',
+  city: 'Surulere, Lagos',
+  years: '1 to 3 years',
+  team: 'Just me',
+  customers: '20 to 100',
+  sixmonths: 'Supply two cafés and take cake orders for weddings.',
+  help: 'People could see the cakes and order without messaging five times.',
+  found: 'Instagram, WhatsApp',
+  domain: 'Free address is fine',
+  pages: 'One page',
+  budget: 'Up to N50,000, if it is worth it',
   content: 'Yes, ready',
-  domain: '',
   name: 'Bimpe A',
   whatsapp: '0803 123 4567',
   email: '',
@@ -25,7 +31,7 @@ describe('validate', () => {
     if (r.ok) expect('submittedAt' in r.data).toBe(false)
   })
 
-  it.each(['business', 'type', 'what', 'city', 'goal', 'content', 'name', 'whatsapp'])('requires %s', (f) => {
+  it.each(['business', 'type', 'what', 'city', 'years', 'team', 'customers', 'sixmonths', 'help', 'budget', 'content', 'name', 'whatsapp'])('requires %s', (f) => {
     const r = validate({ ...good, [f]: '   ' })
     expect(r.ok).toBe(false)
     if (!r.ok) expect(r.errors[f as keyof typeof r.errors]).toBeTruthy()
@@ -33,7 +39,7 @@ describe('validate', () => {
 
   it('treats optional fields as optional', () => {
     const rest: Record<string, unknown> = { ...good }
-    for (const k of ['worth', 'domain', 'email', 'referral']) delete rest[k]
+    for (const k of ['found', 'domain', 'pages', 'email', 'referral']) delete rest[k]
     expect(validate(rest).ok).toBe(true)
   })
 

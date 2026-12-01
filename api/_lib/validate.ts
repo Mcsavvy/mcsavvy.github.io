@@ -1,4 +1,4 @@
-// Server-side validation for the "5 Free Websites" application.
+// Server-side validation for the website programme application.
 // Field names match the JSON the form in public/free-websites/index.html sends.
 
 export type Application = {
@@ -6,10 +6,16 @@ export type Application = {
   type: string
   what: string
   city: string
-  goal: string
-  worth: string
-  content: string
+  years: string // how long the business has been running
+  team: string // size of the team
+  customers: string // customers in a typical month
+  sixmonths: string // where they want to be in six months
+  help: string // how a website would help get there
+  found: string // where customers find them today (comma-separated)
   domain: string
+  pages: string
+  budget: string
+  content: string // can they send logo, photos and words
   name: string
   whatsapp: string
   email: string
@@ -23,18 +29,26 @@ const LIMITS: Record<Field, number> = {
   business: 80,
   type: 60,
   what: 160,
-  city: 60,
-  goal: 80,
-  worth: 40,
+  city: 80,
+  years: 40,
+  team: 40,
+  customers: 40,
+  sixmonths: 400,
+  help: 400,
+  found: 200,
+  domain: 60,
+  pages: 40,
+  budget: 80,
   content: 40,
-  domain: 80,
   name: 80,
   whatsapp: 20,
   email: 120,
   referral: 160,
 }
 
-const REQUIRED: Field[] = ['business', 'type', 'what', 'city', 'goal', 'content', 'name', 'whatsapp']
+const REQUIRED: Field[] = [
+  'business', 'type', 'what', 'city', 'years', 'team', 'customers', 'sixmonths', 'help', 'budget', 'content', 'name', 'whatsapp',
+]
 
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g
