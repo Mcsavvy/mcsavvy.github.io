@@ -25,7 +25,7 @@ On <https://backpocket.futurdevs.com> (Base collection). Fields:
 | `help` | Text | required, max 400 (how a website would help) |
 | `found` | Text | max 200 (where customers find them today) |
 | `domain` | Text | max 60 |
-| `pages` | Text | max 40 |
+| `pages` | Text | max 60 |
 | `budget` | Text | required, max 80 |
 | `content` | Text | required, max 40 |
 | `name` | Text | required, max 80 |
