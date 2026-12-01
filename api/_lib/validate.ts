@@ -37,7 +37,7 @@ const LIMITS: Record<Field, number> = {
   help: 400,
   found: 200,
   domain: 60,
-  pages: 40,
+  pages: 60,
   budget: 80,
   content: 40,
   name: 80,

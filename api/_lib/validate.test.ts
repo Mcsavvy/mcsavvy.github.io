@@ -48,6 +48,10 @@ describe('validate', () => {
     expect(validate({ ...good, whatsapp: '+234 803 123 4567' }).ok).toBe(true)
   })
 
+  it('accepts the longest page choice the form offers', () => {
+    expect(validate({ ...good, pages: "I'd like 2 or 3 pages (₦30,000 each extra)" }).ok).toBe(true)
+  })
+
   it('requires agree === "yes"', () => {
     for (const agree of [undefined, '', 'no', true, 'YES']) expect(validate({ ...good, agree }).ok).toBe(false)
   })

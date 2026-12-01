@@ -39,7 +39,7 @@ On <https://backpocket.futurdevs.com> (Base collection). Fields:
 This is a new collection. The old `free_websites_applications` collection (the October campaign) is not touched; keep it for your records.
 Use the same secret as before in the create rule below, so `POCKETBASE_CREATE_KEY` in Vercel does not change.
 
-**API rules.** Leave list, view, update and delete empty (superuser only). Set **Create rule** to:
+**API rules.** Leave list, view, update and delete **Locked** (superuser only; do not set them to an empty rule, which would make them public). Set **Create rule** to:
 
 ```
 @request.headers.x_free_websites_key = "PASTE_YOUR_SECRET_HERE" && @request.body.decision:isset = false

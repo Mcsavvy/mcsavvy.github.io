@@ -872,7 +872,8 @@ var WHATSAPP = "2348088792254";
     var d=JSON.parse(localStorage.getItem(KEY)||'{}');
     [].forEach.call(form.elements,function(el){
       if(!el.name||!(el.name in d)) return;
-      if(el.type==='checkbox'||el.type==='radio') el.checked=d[el.name].split(', ').indexOf(el.value)>-1;
+      if(el.type==='radio') el.checked=(d[el.name]===el.value);
+      else if(el.type==='checkbox') el.checked=d[el.name].split(', ').indexOf(el.value)>-1;
       else el.value=d[el.name];
     });
   }catch(e){} }
