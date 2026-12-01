@@ -60,7 +60,7 @@ Delete the test record afterwards.
 
 1. **Settings > Mail settings**: set the sender name and address and your SMTP server, then **Send test email**.
    Also set **Application URL** under Settings > Application (the email links to it).
-2. Copy `pocketbase/website_applications_notify.pb.js` from this repo into `pb_hooks/` next to your PocketBase binary, and delete the old `free_websites_notify.pb.js` there (it only fires for the old collection).
+2. Copy `pocketbase/website_applications_notify.pb.js` from this repo into `pb_hooks/` next to your PocketBase binary, and delete the old `free_websites_notify.pb.js` there (it only fires for the old collection). Once the new collection works, set the old collection's Create rule to Locked so the shared secret only reaches the new one.
    PocketBase reloads hooks on change (restart it if your setup does not).
 3. Create a test record from the dashboard and check that the email arrives. If it does not, look in the
    PocketBase logs (Dashboard > Logs) for `website_applications_notify failed`.

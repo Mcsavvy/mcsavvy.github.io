@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Get a website for your business | David John</title>
-<meta name="description" content="Two free one-page website slots for businesses in the Business and Career Community. One year of hosting included. See the sites, read the terms, and apply in about three minutes.">
+<meta name="description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included. See the sites, read the terms, and apply in about three minutes.">
 <link rel="canonical" href="https://davidjohn.futurdevs.com/community/">
 <meta name="theme-color" content="#EEF2F8">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="David John">
 <meta property="og:locale" content="en_NG">
 <meta property="og:title" content="Your next customer is looking for you online. What will they find?">
-<meta property="og:description" content="Two free one-page website slots for businesses in the Business and Career Community. One year of hosting included.">
+<meta property="og:description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included.">
 <meta property="og:url" content="https://davidjohn.futurdevs.com/community/">
 <meta property="og:image" content="https://davidjohn.futurdevs.com/community/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@davemcsavvy">
 <meta name="twitter:title" content="Your next customer is looking for you online. What will they find?">
-<meta name="twitter:description" content="Two free one-page website slots for businesses in the Business and Career Community. One year of hosting included.">
+<meta name="twitter:description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included.">
 <meta name="twitter:image" content="https://davidjohn.futurdevs.com/community/og.jpg">
 <link rel="preload" href="/community/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/community/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -915,7 +915,8 @@ var WHATSAPP = "2348088792254";
     return ok;
   }
   function toTop(){ document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'}); }
-  back.addEventListener('click',function(){ show(cur-1); toTop(); });
+  function focusStep(){ var f=steps[cur-1].querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea')||steps[cur-1].querySelector('input'); if(f) f.focus({preventScroll:true}); }
+  back.addEventListener('click',function(){ show(cur-1); toTop(); focusStep(); });
 
   function finish(text){
     form.hidden=true; document.querySelector('.progress').hidden=true;
@@ -927,10 +928,10 @@ var WHATSAPP = "2348088792254";
   form.addEventListener('submit',function(e){
     e.preventDefault();
     if(!validStep(cur)) return;
-    if(cur<LAST){ show(cur+1); toTop(); return; }
+    if(cur<LAST){ show(cur+1); toTop(); focusStep(); return; }
     var data=collect(); data.hp_url=form.elements.hp_url.value;
     var first=data.name?data.name.split(' ')[0]:'';
-    next.disabled=true; status.textContent='Sending your application…';
+    var all=[].slice.call(form.querySelectorAll('input,select,textarea')); next.disabled=true; all.forEach(function(el){el.disabled=true}); status.textContent='Sending your application…';
     fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
       .then(function(r){
         if(r.status===410){ document.documentElement.classList.add('closed'); throw 'closed'; }
@@ -941,7 +942,7 @@ var WHATSAPP = "2348088792254";
         if(err==='closed'){ status.textContent=''; return; }
         status.innerHTML='That didn\'t send. Your answers are saved here, so try again in a moment, or message me on <a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">WhatsApp</a>.';
       })
-      .then(function(){ next.disabled=false; });
+      .then(function(){ next.disabled=false; all.forEach(function(el){el.disabled=false}); });
   });
 
   load(); show(1);
