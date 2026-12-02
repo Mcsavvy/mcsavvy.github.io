@@ -8,7 +8,7 @@ the full application is logged in the Vercel function logs.
 
 Vercel holds no PocketBase login. It only holds one random secret that can create records in one collection.
 
-## 1. PocketBase collection `website_applications`
+## 1. PocketBase collection `community_applications`
 
 On <https://backpocket.futurdevs.com> (Base collection). Fields:
 
@@ -49,7 +49,7 @@ Generate the secret with `openssl rand -hex 24`. The second condition stops a ca
 Check it: a request without the header must return 400 or 403, and one with the header must return 200:
 
 ```sh
-curl -i -X POST https://backpocket.futurdevs.com/api/collections/website_applications/records \
+curl -i -X POST https://backpocket.futurdevs.com/api/collections/community_applications/records \
   -H 'Content-Type: application/json' -H 'X-Free-Websites-Key: <secret>' \
   -d '{"business":"Test","type":"t","what":"w","city":"c","years":"y","team":"t","customers":"c","sixmonths":"s","help":"h","budget":"b","content":"c","name":"n","whatsapp":"08031234567","agree":true}'
 ```
@@ -60,10 +60,10 @@ Delete the test record afterwards.
 
 1. **Settings > Mail settings**: set the sender name and address and your SMTP server, then **Send test email**.
    Also set **Application URL** under Settings > Application (the email links to it).
-2. Copy `pocketbase/website_applications_notify.pb.js` from this repo into `pb_hooks/` next to your PocketBase binary, and delete the old `free_websites_notify.pb.js` there (it only fires for the old collection). Once the new collection works, set the old collection's Create rule to Locked so the shared secret only reaches the new one.
+2. Copy `pocketbase/community_applications_notify.pb.js` from this repo into `pb_hooks/` next to your PocketBase binary, and delete the old `free_websites_notify.pb.js` there (it only fires for the old collection). Once the new collection works, set the old collection's Create rule to Locked so the shared secret only reaches the new one.
    PocketBase reloads hooks on change (restart it if your setup does not).
 3. Create a test record from the dashboard and check that the email arrives. If it does not, look in the
-   PocketBase logs (Dashboard > Logs) for `website_applications_notify failed`.
+   PocketBase logs (Dashboard > Logs) for `community_applications_notify failed`.
 
 The recipient is set at the top of the hook file (`NOTIFY`).
 
@@ -92,7 +92,7 @@ On the Pro plan, add a Firewall rule: **Project > Firewall > Add rule**, if **Re
 After redeploying with the variables set:
 
 1. Open the preview URL `/community/`, fill the form, submit.
-2. Check: a new record in `website_applications` and the email.
+2. Check: a new record in `community_applications` and the email.
 3. Or from a terminal (replace the host):
 
 ```sh

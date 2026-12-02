@@ -1,6 +1,6 @@
 import type { Application } from './validate.js'
 
-export const COLLECTION = 'website_applications'
+export const COLLECTION = 'community_applications'
 
 /**
  * The collection's create rule requires this header to equal a shared secret:

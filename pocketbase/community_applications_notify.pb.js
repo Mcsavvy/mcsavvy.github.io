@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Emails the owner for every new website programme application (collection website_applications).
+// Emails the owner for every new website programme application (collection community_applications).
 // Install: copy this file to <your PocketBase dir>/pb_hooks/ (PocketBase reloads hooks on change).
 // Needs SMTP configured in Dashboard > Settings > Mail settings.
 // Written for PocketBase v0.23+.
@@ -36,7 +36,7 @@ onRecordAfterCreateSuccess((e) => {
     const table = rows
       .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#4A5E80;vertical-align:top">${esc(k)}</td><td style="padding:6px 0"><b>${esc(v)}</b></td></tr>`)
       .join('')
-    const admin = `${e.app.settings().meta.appURL}/_/#/collections?collection=website_applications`
+    const admin = `${e.app.settings().meta.appURL}/_/#/collections?collection=community_applications`
 
     const message = new MailerMessage({
       from: { address: e.app.settings().meta.senderAddress, name: e.app.settings().meta.senderName },
@@ -51,7 +51,7 @@ onRecordAfterCreateSuccess((e) => {
     })
     e.app.newMailClient().send(message)
   } catch (err) {
-    e.app.logger().error('website_applications_notify failed', 'error', String(err))
+    e.app.logger().error('community_applications_notify failed', 'error', String(err))
   }
   e.next()
-}, 'website_applications')
+}, 'community_applications')

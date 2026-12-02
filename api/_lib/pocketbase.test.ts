@@ -44,7 +44,7 @@ describe('pocketbase', () => {
     await createApplication(app)
     expect(f).toHaveBeenCalledOnce()
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit]
-    expect(url).toBe('https://pb.example/api/collections/website_applications/records')
+    expect(url).toBe('https://pb.example/api/collections/community_applications/records')
     expect((init.headers as Record<string, string>)[KEY_HEADER]).toBe('secret')
     expect(JSON.parse(init.body as string).agree).toBe(true)
   })
