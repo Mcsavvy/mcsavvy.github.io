@@ -73,7 +73,8 @@ h2{font-size:clamp(2.2rem,9.4vw,4.6rem)}
 .me img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #fff}
 .top .btn{min-height:44px;padding:0 20px;font-size:1rem;background:#fff;color:var(--ink)}
 .hero-words{padding:18px 0 6px;position:relative;z-index:2}
-.hero .lead{font-size:1.2rem;font-weight:500;max-width:27ch;margin:18px 0 0}
+.hero .lead{font-size:1.2rem;font-weight:500;max-width:29ch;margin:18px 0 0}
+.bonus{display:inline-block;margin:14px 0 0;padding:6px 10px;background:#fff;color:var(--ink);font-weight:800;font-stretch:112%;font-size:.98rem;transform:rotate(-1.5deg)}
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:20px}
 .crew{margin:-24% -20px 0;position:relative}
 .crew img{width:100%;-webkit-mask-image:linear-gradient(#0000 0,#000 16%);mask-image:linear-gradient(#0000 0,#000 16%)}
@@ -98,14 +99,16 @@ a.shot:hover{transform:translateY(-8px) rotate(-1.5deg)}
 .signer{position:relative;max-width:560px;margin:0 -20px}
 .signer img{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
 .signer img{width:100%}
-.board{margin:0;position:absolute;left:14%;top:1.5%;width:79%;height:14.5%;display:flex;align-items:center;justify-content:center;gap:.5em;transform:rotate(-5.6deg);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1;color:var(--ink);font-size:clamp(1.7rem,9.4vw,3.4rem);white-space:nowrap}
+.board{margin:0;position:absolute;left:14%;top:1.5%;width:79%;height:14.5%;display:flex;align-items:center;justify-content:center;gap:.5em;transform:rotate(-5.6deg);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1;color:var(--ink);font-size:clamp(1.4rem,7.4vw,2.8rem);white-space:nowrap}
 .board small{font-size:.42em;font-stretch:112%;font-weight:800;letter-spacing:0;background:var(--ink);color:#fff;padding:.4em .6em}
+.price{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:700}
+.price b{font-weight:900;font-stretch:125%;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
 .deal{display:grid;gap:26px;margin-top:8px;position:relative}
 .gets{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-weight:700;font-size:1.1rem;max-width:34ch}
 .gets li{padding-left:30px;position:relative}
 .gets li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:9px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(-45deg);transform-origin:left bottom;translate:4px -6px}
 .note{background:#fff;padding:22px 22px 20px;max-width:26rem}
-.note h3{margin:0 0 8px;font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:-.02em}
+.note h3{margin:0 0 8px;line-height:1.1;font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:-.02em}
 .note ol{margin:0;padding-left:1.15em;display:grid;gap:4px;font-weight:600}
 .note.dark{background:var(--ink);color:#fff}
 .note .p{font-weight:900;font-stretch:125%;font-size:2.5rem;letter-spacing:-.04em;line-height:1}
@@ -244,11 +247,11 @@ footer{background:var(--ink);color:#fff;padding:34px 0 28px;border-top:1px solid
     <div class="hero-grid">
       <div class="hero-words">
         <h1>Be the talk of the group.</h1>
-        <p class="lead free-only">Free one-page websites for businesses in the Business and Career Community. <b id="blank-line">Two slots left.</b></p>
-        <p class="lead full-only">The free slots are taken. The same one-page website, with a year of hosting, is ₦99,990.</p>
+        <p class="lead">One link that shows your work, your reviews and how to reach you. ₦99,990, with a year of hosting.</p>
+        <p class="bonus free-only" id="blank-line">Two from the group get theirs free.</p>
         <div class="cta-row">
-          <a class="btn sun open-only" href="#apply"><span class="free-only">Claim a free slot</span><span class="full-only">Apply for a website</span></a>
-          <a class="textlink" href="#terms">What's free, what isn't</a>
+          <a class="btn sun open-only" href="#apply">Apply for your website</a>
+          <a class="textlink" href="#terms">What you get, what it costs</a>
         </div>
       </div>
       <div class="crew">
@@ -302,12 +305,12 @@ footer{background:var(--ink);color:#fff;padding:34px 0 28px;border-top:1px solid
         <source type="image/webp" srcset="/community/img/sign-720.webp 720w, /community/img/sign-1152.webp 1152w" sizes="(min-width:980px) 520px, 100vw">
         <img loading="lazy" src="/community/img/sign-720.jpg" width="720" height="960" alt="A young baker in a green shirt shouts with joy, holding a white sign high above her head against a pink wall.">
       </picture>
-      <p class="board free-only" aria-hidden="true">FREE <small><span class="slots-n">Two</span> left</small></p>
-      <p class="board full-only" aria-hidden="true">₦99,990</p>
+      <p class="board" aria-hidden="true">₦99,990 <small class="free-only" id="board-tag">2 go free</small></p>
     </div>
     <div class="deal">
       <div>
-        <h2><span class="free-only">Yes, free.</span><span class="full-only">₦99,990, all in.</span></h2>
+        <h2>Your business, on one link.</h2>
+        <p class="price">₦99,990 covers the website and one year of hosting.</p>
         <ul class="gets">
           <li>A one-page website, designed around your business</li>
           <li>One year of hosting</li>
@@ -315,18 +318,9 @@ footer{background:var(--ink);color:#fff;padding:34px 0 28px;border-top:1px solid
           <li>Your site at yourbusiness.futurdevs.com</li>
         </ul>
       </div>
-      <div class="note free-only" data-in style="--fr:2deg">
-        <h3>In return</h3>
-        <ol>
-          <li>A short, honest testimonial</li>
-          <li>I can show your site here</li>
-          <li>A small “Built by David John” line in the footer</li>
-        </ol>
-      </div>
       <div class="note dark free-only" data-in style="--fr:-2deg">
-        <h3>Not in the free two?</h3>
-        <div class="p">₦99,990</div>
-        <p>Same site, one year of hosting. No testimonial or footer line needed.</p>
+        <h3 id="free-line">Two from the group get it free.</h3>
+        <p>Everyone applies the same way. If a free slot is yours, I'll tell you when I reply. In return I ask for a short, honest testimonial, permission to show your site here, and a small “Built by David John” line in the footer.</p>
       </div>
       <div class="extras">
         <div class="extra"><span>Your own .com or .ng. Optional.</span><b>+ ₦30,000</b></div>
@@ -353,11 +347,11 @@ footer{background:var(--ink);color:#fff;padding:34px 0 28px;border-top:1px solid
   <div class="wrap">
     <h2>Questions.</h2>
     <div class="faq">
-      <details><summary>Is it really free? What's the catch?</summary><p>The one-page site and a year of hosting cost you nothing. The trade is a short, honest testimonial, permission to show your site on this page, and a small “Built by David John” credit in the footer. A custom domain and extra pages are optional and priced above, and I'll tell you the cost before I start.</p></details>
-      <details><summary>Why are you doing this?</summary><p>I want more businesses in the community to have a professional place online, and this is a chance for you to see my work before you pay for anything. The sites I build for you are also how other business owners see what I can do.</p></details>
+      <details><summary>What does it cost?</summary><p>₦99,990 for a one-page website designed around your business, with one year of hosting. Your own .com or .ng is optional at ₦30,000, and extra pages are ₦30,000 each. I'll confirm the total before I start, so nothing surprises you.</p></details>
+      <details class="free-only"><summary>How do the free ones work?</summary><p>Two businesses from the group get the same website and year of hosting at no cost. Apply the normal way and I'll tell you when I reply if a free slot is yours. In return I ask for a short, honest testimonial, permission to show your site on this page, and a small “Built by David John” credit in the footer.</p></details>
+      <details><summary>Why are you doing this?</summary><p>I want more businesses in the community to have a professional place online, and the sites I build here are how other business owners see what I can do. That is also why two from the group get theirs free.</p></details>
       <details><summary>What do I need to send?</summary><p>Your logo, photos and videos of your work, a short description of the business, a few customer reviews if you have them, your contact details and your social media links. Not sure what to send? I'll tell you when I reply.</p></details>
       <details><summary>How long does it take?</summary><p>Usually a week from the day I receive your materials. I build up to four sites a week, so there's no long queue.</p></details>
-      <details><summary>What if the free slots are gone when I apply?</summary><p>Apply anyway. You'll be offered the regular package: the same one-page site and a year of hosting for ₦99,990.</p></details>
       <details><summary>What happens after the first year?</summary><p>I'll send you the renewal cost for hosting, and for your domain if you took one, well before the year ends. Changes to the site after launch are quoted before I start.</p></details>
       <details><summary>Who am I dealing with?</summary><p>David John, founder of FuturDevs Tech Limited, a software company in Lagos. You can message me directly on WhatsApp at 0808 879 2254.</p></details>
     </div>
@@ -595,7 +589,9 @@ var WHATSAPP = "2348088792254";
   [].forEach.call(document.querySelectorAll('.slots-n'),function(e){ e.textContent=W[SLOTS_LEFT]||SLOTS_LEFT; });
   if(SLOTS_LEFT===1) root.classList.add('slots-1');
   var bl=document.getElementById('blank-line');
-  if(bl) bl.textContent=SLOTS_LEFT===1?'One slot left.':(W[SLOTS_LEFT]||SLOTS_LEFT)+' slots left.';
+  if(bl) bl.textContent=SLOTS_LEFT===1?'One from the group gets theirs free.':(W[SLOTS_LEFT]||SLOTS_LEFT)+' from the group get theirs free.';
+  var bt=document.getElementById('board-tag'); if(bt) bt.textContent=SLOTS_LEFT===1?'1 goes free':SLOTS_LEFT+' go free';
+  var fl=document.getElementById('free-line'); if(fl) fl.textContent=SLOTS_LEFT===1?'One from the group gets it free.':(W[SLOTS_LEFT]||SLOTS_LEFT)+' from the group get it free.';
 
   var top=document.getElementById('top');
   function onScroll(){ top.classList.toggle('scrolled',window.scrollY>8); }
