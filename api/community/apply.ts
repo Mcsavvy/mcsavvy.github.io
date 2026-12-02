@@ -66,9 +66,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     await createApplication(result.data)
   } catch (e) {
     const reason = message(e)
-    console.error('[free-websites] PocketBase save failed:', reason)
+    console.error('[community] PocketBase save failed:', reason)
     // Last resort so the application can still be recovered from the function logs.
-    console.error('[free-websites] application NOT saved:', JSON.stringify({ submittedAt: new Date().toISOString(), ...result.data }))
+    console.error('[community] application NOT saved:', JSON.stringify({ submittedAt: new Date().toISOString(), ...result.data }))
     return res.status(502).json({ ok: false, error: 'Could not save the application' })
   }
   return res.status(200).json({ ok: true })

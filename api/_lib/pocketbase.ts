@@ -1,6 +1,6 @@
 import type { Application } from './validate.js'
 
-const COLLECTION = 'free_websites_applications'
+export const COLLECTION = 'community_applications'
 
 /**
  * The collection's create rule requires this header to equal a shared secret:
@@ -9,21 +9,15 @@ const COLLECTION = 'free_websites_applications'
  */
 export const KEY_HEADER = 'X-Free-Websites-Key'
 
+const FIELDS = [
+  'business', 'type', 'what', 'city', 'years', 'team', 'customers', 'sixmonths', 'help', 'found',
+  'domain', 'pages', 'budget', 'content', 'name', 'whatsapp', 'email', 'referral',
+] as const satisfies readonly (keyof Application)[]
+
 /** The fields stored for one application. `created` is set by PocketBase. */
 export function toRecord(a: Application) {
   return {
-    business: a.business,
-    type: a.type,
-    what: a.what,
-    city: a.city,
-    goal: a.goal,
-    worth: a.worth,
-    content: a.content,
-    domain: a.domain,
-    name: a.name,
-    whatsapp: a.whatsapp,
-    email: a.email,
-    referral: a.referral,
+    ...Object.fromEntries(FIELDS.map((f) => [f, a[f]])),
     agree: true,
   }
 }

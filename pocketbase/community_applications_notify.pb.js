@@ -1,6 +1,6 @@
 /// <reference path="../pb_data/types.d.ts" />
 
-// Emails the owner for every new "5 Free Websites" application.
+// Emails the owner for every new website programme application (collection community_applications).
 // Install: copy this file to <your PocketBase dir>/pb_hooks/ (PocketBase reloads hooks on change).
 // Needs SMTP configured in Dashboard > Settings > Mail settings.
 // Written for PocketBase v0.23+.
@@ -15,12 +15,18 @@ onRecordAfterCreateSuccess((e) => {
     const rows = [
       ['Business', r.getString('business')],
       ['Type', r.getString('type')],
-      ['What they sell', r.getString('what')],
-      ['City', r.getString('city')],
-      ['Page goal', r.getString('goal')],
-      ['Customer worth', r.getString('worth') || 'Not given'],
-      ['Content ready', r.getString('content')],
-      ['Domain', r.getString('domain') || 'None yet'],
+      ['What they do', r.getString('what')],
+      ['Location', r.getString('city')],
+      ['Time in business', r.getString('years')],
+      ['Team', r.getString('team')],
+      ['Customers a month', r.getString('customers')],
+      ['In six months', r.getString('sixmonths')],
+      ['How a website helps', r.getString('help')],
+      ['Customers find them via', r.getString('found') || 'Not given'],
+      ['Domain', r.getString('domain') || 'Not given'],
+      ['Pages', r.getString('pages') || 'Not given'],
+      ['Budget', r.getString('budget')],
+      ['Materials', r.getString('content')],
       ['Name', r.getString('name')],
       ['WhatsApp', r.getString('whatsapp')],
       ['Email', r.getString('email') || 'None'],
@@ -30,7 +36,7 @@ onRecordAfterCreateSuccess((e) => {
     const table = rows
       .map(([k, v]) => `<tr><td style="padding:6px 16px 6px 0;color:#4A5E80;vertical-align:top">${esc(k)}</td><td style="padding:6px 0"><b>${esc(v)}</b></td></tr>`)
       .join('')
-    const admin = `${e.app.settings().meta.appURL}/_/#/collections?collection=free_websites_applications`
+    const admin = `${e.app.settings().meta.appURL}/_/#/collections?collection=community_applications`
 
     const message = new MailerMessage({
       from: { address: e.app.settings().meta.senderAddress, name: e.app.settings().meta.senderName },
@@ -45,7 +51,7 @@ onRecordAfterCreateSuccess((e) => {
     })
     e.app.newMailClient().send(message)
   } catch (err) {
-    e.app.logger().error('free_websites_notify failed', 'error', String(err))
+    e.app.logger().error('community_applications_notify failed', 'error', String(err))
   }
   e.next()
-}, 'free_websites_applications')
+}, 'community_applications')

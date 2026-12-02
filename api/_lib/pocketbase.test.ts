@@ -3,8 +3,25 @@ import { createApplication, KEY_HEADER, toRecord } from './pocketbase'
 import type { Application } from './validate'
 
 const app: Application = {
-  business: 'Acme', type: 'Food and drink', what: 'Bread', city: 'Lagos', goal: 'Bookings', worth: '',
-  content: 'Yes, ready', domain: '', name: 'Bimpe', whatsapp: '08031234567', email: '', referral: '', agree: 'yes',
+  business: "Bímpé's Bakehouse",
+  type: 'Food and drink',
+  what: 'Fresh bread in Surulere',
+  city: 'Surulere, Lagos',
+  years: '1 to 3 years',
+  team: 'Just me',
+  customers: '20 to 100',
+  sixmonths: 'Supply two cafés and take cake orders for weddings.',
+  help: 'People could see the cakes and order without messaging five times.',
+  found: 'Instagram, WhatsApp',
+  domain: 'Free address is fine',
+  pages: 'One page',
+  budget: 'Up to N50,000, if it is worth it',
+  content: 'Yes, ready',
+  name: 'Bimpe A',
+  whatsapp: '0803 123 4567',
+  email: '',
+  referral: '',
+  agree: 'yes',
 }
 
 describe('pocketbase', () => {
@@ -16,7 +33,7 @@ describe('pocketbase', () => {
 
   it('maps an application to a record with agree=true and no decision', () => {
     const r = toRecord(app)
-    expect(r).toMatchObject({ business: 'Acme', whatsapp: '08031234567', agree: true })
+    expect(r).toMatchObject({ business: "Bímpé's Bakehouse", budget: 'Up to N50,000, if it is worth it', whatsapp: '0803 123 4567', agree: true })
     expect('decision' in r).toBe(false)
     expect('submittedAt' in r).toBe(false)
   })
@@ -27,7 +44,7 @@ describe('pocketbase', () => {
     await createApplication(app)
     expect(f).toHaveBeenCalledOnce()
     const [url, init] = f.mock.calls[0] as unknown as [string, RequestInit]
-    expect(url).toBe('https://pb.example/api/collections/free_websites_applications/records')
+    expect(url).toBe('https://pb.example/api/collections/community_applications/records')
     expect((init.headers as Record<string, string>)[KEY_HEADER]).toBe('secret')
     expect(JSON.parse(init.body as string).agree).toBe(true)
   })

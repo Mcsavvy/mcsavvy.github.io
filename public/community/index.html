@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get a website for your business | David John</title>
+<meta name="description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included. See the sites, read the terms, and apply in about three minutes.">
+<link rel="canonical" href="https://davidjohn.futurdevs.com/community/">
+<meta name="theme-color" content="#D00220">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="David John">
+<meta property="og:locale" content="en_NG">
+<meta property="og:title" content="Your next customer is looking for you online. What will they find?">
+<meta property="og:description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included.">
+<meta property="og:url" content="https://davidjohn.futurdevs.com/community/">
+<meta property="og:image" content="https://davidjohn.futurdevs.com/community/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three websites built for businesses in the community, shown on phones.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@davemcsavvy">
+<meta name="twitter:title" content="Your next customer is looking for you online. What will they find?">
+<meta name="twitter:description" content="One-page websites for businesses in the Business and Career Community, with a year of hosting included.">
+<meta name="twitter:image" content="https://davidjohn.futurdevs.com/community/og.jpg">
+<link rel="preload" href="/community/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Real people on loud studio colour. Each section takes the backdrop colour of its photo; type is one wide grotesk, set big. */
+@font-face{font-family:"Archivo";src:url(/community/fonts/archivo-latin.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";src:url(/community/fonts/archivo-latin-ext.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2113}
+:root{
+  --red:#D00220; --pink:#FC4F92; --sun:#FFC400; --cobalt:#1F4FD8; --emerald:#0B7A4D;
+  --ink:#17140F; --paper:#F6F2EA; --sheet:#FFFFFF; --muted:#4A443B;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-size:1.0625rem;line-height:1.5;overflow-x:hidden}
+::selection{background:var(--sun);color:var(--ink)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px}
+.on-dark :focus-visible{outline-color:#fff}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{overflow-x:clip}
+
+html:not(.full) .full-only{display:none!important}
+.closed-only{display:none}
+.full .free-only{display:none!important}
+.closed .open-only{display:none!important}
+.closed .closed-only{display:block}
+
+h1,h2{font-weight:900;font-stretch:125%;letter-spacing:-.035em;line-height:.94;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.7rem,12.4vw,6rem)}
+h2{font-size:clamp(2.2rem,9.4vw,4.6rem)}
+.tag{display:inline-block;font-weight:800;font-stretch:112%;font-size:.95rem;padding:7px 12px;background:var(--ink);color:#fff;transform:rotate(-2deg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:0;cursor:pointer;font:800 1.0625rem/1 var(--display);font-stretch:112%;text-decoration:none;background:var(--ink);color:#fff;transition:transform .25s var(--ease),background .2s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}
+.btn:active{transform:translateY(1px)}
+.btn.sun{background:var(--sun);color:var(--ink)}
+.btn[disabled]{opacity:.6;cursor:wait}
+.textlink{font-weight:700;display:inline-flex;align-items:center;min-height:44px}
+
+/* hero: the crew photo's own red runs to the edges */
+.hero{background:var(--red);color:#fff;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.me{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-stretch:112%;min-height:44px}
+.me img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid #fff}
+.top .btn{min-height:44px;padding:0 20px;font-size:1rem;background:#fff;color:var(--ink)}
+.hero-words{padding:18px 0 6px;position:relative;z-index:2}
+.hero .lead{font-size:1.2rem;font-weight:500;max-width:29ch;margin:18px 0 0}
+.bonus{display:inline-block;margin:14px 0 0;padding:6px 10px;background:#fff;color:var(--ink);font-weight:800;font-stretch:112%;font-size:.98rem;transform:rotate(-1.5deg)}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;margin-top:20px}
+.crew{margin:-24% -20px 0;position:relative}
+.crew img{width:100%;-webkit-mask-image:linear-gradient(#0000 0,#000 16%);mask-image:linear-gradient(#0000 0,#000 16%)}
+
+/* live sites */
+.live-sec{background:var(--sun);padding:72px 0 80px}
+.say{font-weight:600;font-size:1.15rem;max-width:30ch;margin:16px 0 0}
+.lives{list-style:none;margin:36px -20px 0;padding:0 20px 12px;display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.lives::-webkit-scrollbar{display:none}
+.live{flex:none;width:min(72vw,300px);scroll-snap-align:center;display:grid;gap:14px;align-content:start}
+.shot{display:block;background:var(--ink);padding:9px;border-radius:30px;box-shadow:0 18px 30px -16px rgba(23,20,15,.55);transition:transform .35s var(--ease)}
+.shot img{width:100%;border-radius:22px}
+a.shot:hover{transform:translateY(-8px) rotate(-1.5deg)}
+.live h3{font-weight:900;font-stretch:125%;font-size:1.5rem;letter-spacing:-.03em;line-height:1;margin:0}
+.live .kind{margin:2px 0 0;font-weight:600;font-size:.95rem}
+.live blockquote{margin:6px 0 0;font-weight:600;font-style:italic;line-height:1.35}
+.live cite{font-style:normal;font-size:.9rem;display:block;margin-top:2px}
+.open{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-stretch:112%}
+
+/* the deal: the sign photo's pink runs to the edges, the offer is written on her board */
+.deal-sec{background:var(--pink);padding:0 0 76px;position:relative}
+.signer{position:relative;max-width:560px;margin:0 -20px}
+.signer img{-webkit-mask-image:linear-gradient(#000 88%,#0000);mask-image:linear-gradient(#000 88%,#0000)}
+.signer img{width:100%}
+.board{margin:0;position:absolute;left:14%;top:1.5%;width:79%;height:14.5%;display:flex;align-items:center;justify-content:center;gap:.5em;transform:rotate(-5.6deg);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:1;color:var(--ink);font-size:clamp(1.4rem,7.4vw,2.8rem);white-space:nowrap}
+.board small{font-size:.42em;font-stretch:112%;font-weight:800;letter-spacing:0;background:var(--ink);color:#fff;padding:.4em .6em}
+.price{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;font-weight:700}
+.price b{font-weight:900;font-stretch:125%;font-size:2.6rem;letter-spacing:-.04em;line-height:1}
+.deal{display:grid;gap:26px;margin-top:8px;position:relative}
+.gets{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;font-weight:700;font-size:1.1rem;max-width:34ch}
+.gets li{padding-left:30px;position:relative}
+.gets li::before{content:"";position:absolute;left:0;top:.42em;width:16px;height:9px;border-left:4px solid var(--ink);border-bottom:4px solid var(--ink);transform:rotate(-45deg);transform-origin:left bottom;translate:4px -6px}
+.note{background:#fff;padding:22px 22px 20px;max-width:26rem}
+.note h3{margin:0 0 8px;line-height:1.1;font-weight:900;font-stretch:125%;font-size:1.25rem;letter-spacing:-.02em}
+.note ol{margin:0;padding-left:1.15em;display:grid;gap:4px;font-weight:600}
+.note.dark{background:var(--ink);color:#fff}
+.note .p{font-weight:900;font-stretch:125%;font-size:2.5rem;letter-spacing:-.04em;line-height:1}
+.note p{margin:8px 0 0}
+.extras{display:grid;gap:10px;max-width:26rem}
+.extra{display:flex;justify-content:space-between;align-items:baseline;gap:14px;border-top:3px solid var(--ink);padding-top:10px;font-weight:700}
+.extra b{font-weight:900;font-stretch:125%;font-size:1.3rem;letter-spacing:-.03em;white-space:nowrap}
+.after{max-width:44ch;margin:0;font-size:.98rem;font-weight:500}
+
+/* steps */
+.how-sec{background:var(--cobalt);color:#fff;padding:76px 0 80px}
+.steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:26px 24px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center}
+.steps li::before{content:counter(s);grid-row:span 2;font-weight:900;font-stretch:125%;font-size:5.6rem;line-height:.8;letter-spacing:-.05em;color:var(--sun);min-width:.72em}
+.steps h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0;font-weight:900;font-stretch:125%;font-size:1.35rem;letter-spacing:-.02em;line-height:1.05;align-self:end}
+.steps p{margin:0;align-self:start;max-width:26ch}
+.who{font-size:.72rem;font-weight:800;font-stretch:112%;letter-spacing:.04em;text-transform:uppercase;background:#fff;color:var(--ink);padding:3px 7px}
+
+/* questions */
+.faq-sec{padding:76px 0 80px}
+.faq{margin-top:26px;max-width:46rem;border-top:3px solid var(--ink)}
+.faq details{border-bottom:2px solid var(--ink)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;padding:10px 0;font-weight:800;font-stretch:112%;font-size:1.1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:18px;height:18px;background:var(--red);clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;max-width:62ch}
+
+/* apply */
+.apply-sec{background:var(--ink);color:#fff;padding:76px 0 90px;position:relative}
+.apply-grid{display:grid;gap:30px}
+.apply-copy p{max-width:32ch;margin:16px 0 0;font-weight:600}
+.apply{position:relative;background:var(--sheet);color:var(--ink);padding:30px 20px 26px}
+.apply :focus-visible{outline-color:var(--cobalt)}
+.byline{display:flex;align-items:center;gap:14px;margin-top:26px;max-width:34ch}
+.byline picture{flex:none;width:60px;height:60px}
+.byline img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #fff}
+.byline p{margin:0;font-size:.98rem;font-weight:400}
+.progress{list-style:none;margin:0 0 22px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:.8rem;font-weight:700}
+.progress[hidden]{display:none}
+.progress li{border-top:6px solid #D8D2C4;padding-top:6px;color:var(--muted)}
+.progress li span{display:none}
+.progress li.on{border-color:var(--red);color:var(--ink)}
+.stepnow{font-size:.8rem;font-weight:800;font-stretch:112%;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.fstep h3{margin:0 0 4px;font-weight:900;font-stretch:125%;font-size:1.55rem;letter-spacing:-.03em;line-height:1.05}
+.stepsub{margin:0 0 18px;color:var(--muted)}
+.field{margin-bottom:20px}
+.field label,.flabel{display:block;font-weight:700;margin-bottom:7px}
+.field label em,.flabel em{font-style:normal;font-weight:500;color:var(--muted)}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:52px;padding:12px 14px;font:500 1rem/1.4 var(--display);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:0;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2317140F' stroke-width='2.4'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:40px}
+textarea{min-height:108px;resize:vertical}
+::placeholder{color:#6B6458;opacity:1}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips.one{display:grid}
+.chips label{margin:0;font-weight:600;cursor:pointer;position:relative}
+.chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:48px;padding:10px 16px;border:2px solid var(--ink);background:#fff;transition:background .15s,transform .2s cubic-bezier(.16,1,.3,1)}
+.chips input:checked+span{background:var(--sun)}
+.chips input:focus-visible+span{outline:3px solid var(--cobalt);outline-offset:2px}
+.check{display:flex!important;gap:12px;align-items:flex-start;font-weight:500!important;cursor:pointer}
+.check input{flex:none;width:26px;height:26px;margin:1px 0 0;accent-color:var(--cobalt)}
+.hint{margin:8px 0 0;font-size:.92rem;color:var(--muted)}
+.field-error{margin:6px 0 0;font-size:.92rem;font-weight:700;color:#B00020;min-height:0}
+.field-error:empty{display:none}
+.field.invalid input:not([type=radio]):not([type=checkbox]),.field.invalid select,.field.invalid textarea{border-color:#B00020;background:#FFF3F4}
+.hp{position:absolute;left:-9999px}
+.form-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.form-nav .btn{margin-left:auto}
+.form-nav .btn{background:var(--cobalt)}
+.ghost-btn{min-height:48px;padding:0 6px;border:0;background:none;font:700 1rem var(--display);color:var(--ink);text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
+.form-status{margin:12px 0 0;font-weight:600;min-height:1.4em}
+.done h3{font-weight:900;font-stretch:125%;font-size:1.7rem;letter-spacing:-.03em;margin:0 0 8px}
+.done:focus{outline:none}
+.closed-note{font-weight:600}
+.wa{margin:20px 0 0;font-size:.98rem;color:var(--muted)}
+
+/* footer */
+footer{background:var(--ink);color:#fff;padding:34px 0 28px;border-top:1px solid #3a352d}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+.foot .big{font-weight:900;font-stretch:125%;font-size:1.7rem;letter-spacing:-.03em}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.legal{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;margin-top:14px;font-size:.85rem;color:#C9C2B2}
+
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    [data-in]{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    @keyframes rise{from{translate:0 46px;rotate:var(--fr,0deg)}to{translate:0 0;rotate:0deg}}
+    .board{animation:lift linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+    @keyframes lift{from{scale:.82}to{scale:1}}
+  }
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+
+@media (min-width:720px){
+  h1{font-size:clamp(2.7rem,6.6vw,6rem)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);align-items:end;gap:20px}
+  .hero-words{padding:5vh 0 9vh;align-self:center}
+  .hero .lead{font-size:1.4rem}
+  .crew{margin:0 calc((100vw - min(1180px,100vw - 40px))/-2) 0 0}
+  .crew img{max-height:82vh;width:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(90deg,#0000 0,#000 14%),linear-gradient(#0000 4%,#000 24%);mask-image:linear-gradient(90deg,#0000 0,#000 14%),linear-gradient(#0000 4%,#000 24%);-webkit-mask-composite:source-in;mask-composite:intersect}
+  .lives{margin-inline:0;padding-inline:0;overflow:visible;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+  .live{width:auto}
+  .live:nth-child(2){margin-top:56px}
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr));align-items:start}
+  .steps li{grid-template-columns:1fr;gap:10px}
+  .steps li::before{grid-row:auto;font-size:8rem}
+  .apply{padding:44px 40px 34px}
+  .progress li span{display:inline}
+}
+@media (min-width:980px){
+  .live-sec,.how-sec,.faq-sec{padding:120px 0}
+  .deal-sec{padding:0 0 110px}
+  .deal-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:56px;align-items:start}
+  .signer{margin:0;position:sticky;top:0}
+  .deal{margin-top:110px}
+  .apply-grid{grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:60px;align-items:start}
+  .apply-copy{position:sticky;top:60px}
+}
+</style>
+</head>
+<body>
+
+<main>
+<section class="hero on-dark">
+  <div class="wrap">
+    <header class="top" id="top">
+      <a class="me" href="https://davidjohn.futurdevs.com">
+        <picture><source type="image/avif" srcset="/community/img/david.avif"><source type="image/webp" srcset="/community/img/david.webp"><img src="/community/img/david.jpg" width="192" height="192" alt=""></picture>
+        David John
+      </a>
+      <a class="btn open-only" href="#apply">Apply</a>
+    </header>
+    <div class="hero-grid">
+      <div class="hero-words">
+        <h1>Be the talk of the group.</h1>
+        <p class="lead">One link that shows your work, your reviews and how to reach you. ₦99,990, with a year of hosting.</p>
+        <p class="bonus free-only" id="blank-line">Two from the group get theirs free.</p>
+        <div class="cta-row">
+          <a class="btn sun open-only" href="#apply">Apply for your website</a>
+          <a class="textlink" href="#terms">What you get, what it costs</a>
+        </div>
+      </div>
+      <div class="crew">
+        <picture>
+          <source type="image/webp" srcset="/community/img/crew-720.webp 720w, /community/img/crew-1152.webp 1152w" sizes="(min-width:980px) 50vw, 100vw">
+          <img src="/community/img/crew-720.jpg" width="720" height="960" fetchpriority="high" alt="Three friends against a red wall. One shouts and points at the tailor in the middle, who laughs and hides her face, while the third films it on her phone.">
+        </picture>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="live-sec" id="proof">
+  <div class="wrap">
+    <h2>Three from the group are already live.</h2>
+    <p class="say">Your work, your reviews and one tap to reach you, all on one link. Tap a phone to open the real site.</p>
+    <ul class="lives">
+      <li class="live" data-in style="--fr:-3deg">
+        <a class="shot" href="https://inomltd.futurdevs.com" target="_blank" rel="noopener"><img loading="lazy" src="/community/img/inom-phone.webp" width="600" height="1077" alt="Open the INOM website"></a>
+        <div>
+          <h3>INOM</h3>
+          <p class="kind">Fashion label, Lagos</p>
+          <blockquote>“I had my website barely two days after sending my details.”</blockquote>
+          <cite>Monijesuloluwa Ayinde</cite>
+        </div>
+      </li>
+      <li class="live" data-in style="--fr:2deg">
+        <a class="shot" href="https://sevenluxe.futurdevs.com" target="_blank" rel="noopener"><img loading="lazy" src="/community/img/sevenluxe-phone.webp" width="600" height="1077" alt="Open the SevenLuxe Ride website"></a>
+        <div>
+          <h3>SevenLuxe Ride</h3>
+          <p class="kind">Executive car hire</p>
+          <blockquote>“Functional, user-friendly, and exactly what I wanted.”</blockquote>
+          <cite>Alvin Anwadike</cite>
+        </div>
+      </li>
+      <li class="live" data-in style="--fr:-2deg">
+        <a class="shot" href="https://barrakah.futurdevs.com" target="_blank" rel="noopener"><img loading="lazy" src="/community/img/barrakah-phone.webp" width="600" height="1077" alt="Open the Barrakah Solutions website"></a>
+        <div>
+          <h3>Barrakah Solutions</h3>
+          <p class="kind">Oil and gas, real estate, marine</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="deal-sec" id="terms">
+  <div class="wrap deal-grid">
+    <div class="signer">
+      <picture>
+        <source type="image/webp" srcset="/community/img/sign-720.webp 720w, /community/img/sign-1152.webp 1152w" sizes="(min-width:980px) 520px, 100vw">
+        <img loading="lazy" src="/community/img/sign-720.jpg" width="720" height="960" alt="A young baker in a green shirt shouts with joy, holding a white sign high above her head against a pink wall.">
+      </picture>
+      <p class="board" aria-hidden="true">₦99,990 <small class="free-only" id="board-tag">2 go free</small></p>
+    </div>
+    <div class="deal">
+      <div>
+        <h2>Your business, on one link.</h2>
+        <p class="price">₦99,990 covers the website and one year of hosting.</p>
+        <ul class="gets">
+          <li>A one-page website, designed around your business</li>
+          <li>One year of hosting</li>
+          <li>Chat button, reviews, photos, social links and contact details</li>
+          <li>Your site at yourbusiness.futurdevs.com</li>
+        </ul>
+      </div>
+      <div class="note dark free-only" data-in style="--fr:-2deg">
+        <h3 id="free-line">Two from the group get it free.</h3>
+        <p>Everyone applies the same way. If a free slot is yours, I'll tell you when I reply. In return I ask for a short, honest testimonial, permission to show your site here, and a small “Built by David John” line in the footer.</p>
+      </div>
+      <div class="extras">
+        <div class="extra"><span>Your own .com or .ng. Optional.</span><b>+ ₦30,000</b></div>
+        <div class="extra"><span>Each extra page. Optional.</span><b>+ ₦30,000</b></div>
+      </div>
+      <p class="after"><b>After the first year:</b> I'll tell you the renewal cost for hosting, and for your domain if you take one, well before the year ends.</p>
+    </div>
+  </div>
+</section>
+
+<section class="how-sec on-dark" id="how">
+  <div class="wrap">
+    <h2>Four steps. You do two.</h2>
+    <ol class="steps">
+      <li><h3>Apply <span class="who">you</span></h3><p>About three minutes.</p></li>
+      <li><h3>Send your photos <span class="who">you</span></h3><p>Logo, pictures, reviews, contacts.</p></li>
+      <li><h3>I build it</h3><p>Around your business, not a template.</p></li>
+      <li><h3>You're live</h3><p>About a week after your materials arrive.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="faq-sec" id="faq">
+  <div class="wrap">
+    <h2>Questions.</h2>
+    <div class="faq">
+      <details><summary>What does it cost?</summary><p>₦99,990 for a one-page website designed around your business, with one year of hosting. Your own .com or .ng is optional at ₦30,000, and extra pages are ₦30,000 each. I'll confirm the total before I start, so nothing surprises you.</p></details>
+      <details class="free-only"><summary>How do the free ones work?</summary><p>Two businesses from the group get the same website and year of hosting at no cost. Apply the normal way and I'll tell you when I reply if a free slot is yours. In return I ask for a short, honest testimonial, permission to show your site on this page, and a small “Built by David John” credit in the footer.</p></details>
+      <details><summary>Why are you doing this?</summary><p>I want more businesses in the community to have a professional place online, and the sites I build here are how other business owners see what I can do. That is also why two from the group get theirs free.</p></details>
+      <details><summary>What do I need to send?</summary><p>Your logo, photos and videos of your work, a short description of the business, a few customer reviews if you have them, your contact details and your social media links. Not sure what to send? I'll tell you when I reply.</p></details>
+      <details><summary>How long does it take?</summary><p>Usually a week from the day I receive your materials. I build up to four sites a week, so there's no long queue.</p></details>
+      <details><summary>What happens after the first year?</summary><p>I'll send you the renewal cost for hosting, and for your domain if you took one, well before the year ends. Changes to the site after launch are quoted before I start.</p></details>
+      <details><summary>Who am I dealing with?</summary><p>David John, founder of FuturDevs Tech Limited, a software company in Lagos. You can message me directly on WhatsApp at 0808 879 2254.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="apply-sec on-dark" id="apply">
+  <div class="wrap">
+    <div class="apply-grid">
+      <div class="apply-copy">
+        <h2>Tell me about your business.</h2>
+        <p>About three minutes. No payment details. I reply to every application on WhatsApp.</p>
+        <div class="byline">
+          <picture><source type="image/avif" srcset="/community/img/david.avif"><source type="image/webp" srcset="/community/img/david.webp"><img src="/community/img/david.jpg" width="192" height="192" alt="David John"></picture>
+          <p><b>I'm David John.</b> I built every site on this page. FuturDevs Tech Limited, RC 9436332.</p>
+        </div>
+      </div>
+      <div class="apply">
+        <p class="closed-note closed-only"><b>Applications are paused.</b> Message me on WhatsApp at 0808 879 2254 and I'll let you know when they reopen.</p>
+
+        <div class="open-only" id="open-form">
+          <ol class="progress" aria-label="Application progress">
+            <li class="on" data-s="1" aria-current="step"><span>1. </span>Your business</li>
+            <li data-s="2"><span>2. </span>Goals</li>
+            <li data-s="3"><span>3. </span>Your website</li>
+            <li data-s="4"><span>4. </span>Contact</li>
+          </ol>
+
+          <p class="stepnow" id="stepnow" aria-hidden="true">step 1 of 4</p>
+          <form id="apply-form" novalidate>
+            <fieldset class="fstep" data-step="1">
+              <legend class="sr">Your business</legend>
+              <h3>Your business</h3>
+              <div class="field">
+                <label for="f-business">Business name</label>
+                <input id="f-business" name="business" type="text" autocomplete="organization" required maxlength="80">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-type">What kind of business is it?</label>
+                <select id="f-type" name="type" required>
+                  <option value="">Choose the closest match</option>
+                  <option>Food and drink</option><option>Fashion and beauty</option><option>Health and wellness</option>
+                  <option>Professional services</option><option>Logistics and transport</option><option>Retail or online shop</option>
+                  <option>Events and creative</option><option>Education and training</option><option>Property and construction</option>
+                  <option>Something else</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-what">What do you sell or do, in one sentence?</label>
+                <input id="f-what" name="what" type="text" required maxlength="160" placeholder="e.g. Fresh bread and celebration cakes">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-city">Where is the business based?</label>
+                <input id="f-city" name="city" type="text" autocomplete="address-level2" required maxlength="80" placeholder="Area and city, e.g. Surulere, Lagos">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-years">How long has it been running?</label>
+                <select id="f-years" name="years" required>
+                  <option value="">Choose one</option>
+                  <option>Just starting (under 6 months)</option><option>6 to 12 months</option><option>1 to 3 years</option>
+                  <option>3 to 5 years</option><option>More than 5 years</option>
+                </select>
+                <p class="field-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="fstep" data-step="2" hidden>
+              <legend class="sr">Where you're going</legend>
+              <h3>Where you are, and where you're going</h3>
+              <div class="field">
+                <span class="flabel" id="l-team">How many people work in the business?</span>
+                <div class="chips" role="radiogroup" aria-labelledby="l-team">
+                  <label><input type="radio" name="team" value="Just me" required><span>Just me</span></label>
+                  <label><input type="radio" name="team" value="2 to 5"><span>2 to 5 people</span></label>
+                  <label><input type="radio" name="team" value="6 to 15"><span>6 to 15 people</span></label>
+                  <label><input type="radio" name="team" value="16 or more"><span>16 or more</span></label>
+                </div>
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <span class="flabel" id="l-cust">Roughly how many customers do you serve in a typical month?</span>
+                <div class="chips" role="radiogroup" aria-labelledby="l-cust">
+                  <label><input type="radio" name="customers" value="Under 20" required><span>Under 20</span></label>
+                  <label><input type="radio" name="customers" value="20 to 100"><span>20 to 100</span></label>
+                  <label><input type="radio" name="customers" value="100 to 500"><span>100 to 500</span></label>
+                  <label><input type="radio" name="customers" value="Over 500"><span>Over 500</span></label>
+                </div>
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-six">Six months from now, what would you like to be true about your business?</label>
+                <textarea id="f-six" name="sixmonths" required maxlength="400" placeholder="e.g. Two cafés ordering from me every week, and a waiting list for wedding cakes"></textarea>
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-help">How could a website help you get there?</label>
+                <textarea id="f-help" name="help" required maxlength="400" placeholder="e.g. Café owners could see my bread and prices, then order without a long chat"></textarea>
+                <p class="field-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="fstep" data-step="3" hidden>
+              <legend class="sr">Your website</legend>
+              <h3>Your website</h3>
+              <div class="field">
+                <span class="flabel" id="l-found">Where do customers find you today? <em>(tick all that apply)</em></span>
+                <div class="chips" role="group" aria-labelledby="l-found">
+                  <label><input type="checkbox" name="found" value="Instagram"><span>Instagram</span></label>
+                  <label><input type="checkbox" name="found" value="WhatsApp"><span>WhatsApp</span></label>
+                  <label><input type="checkbox" name="found" value="Word of mouth"><span>Word of mouth</span></label>
+                  <label><input type="checkbox" name="found" value="Walk-ins"><span>Walk-ins</span></label>
+                  <label><input type="checkbox" name="found" value="Facebook or TikTok"><span>Facebook or TikTok</span></label>
+                  <label><input type="checkbox" name="found" value="Somewhere else"><span>Somewhere else</span></label>
+                </div>
+              </div>
+              <div class="field">
+                <label for="f-domain">Which web address do you want?</label>
+                <select id="f-domain" name="domain">
+                  <option>A free address is fine</option>
+                  <option>I already own a domain</option>
+                  <option>I want my own .com or .ng (₦30,000)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-pages">Will one page be enough?</label>
+                <select id="f-pages" name="pages">
+                  <option>One page is enough</option>
+                  <option>I'd like 2 or 3 pages (₦30,000 each extra)</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div class="field">
+                <span class="flabel" id="l-budget">Good websites earn their keep. What would you be comfortable putting into yours?</span>
+                <div class="chips one" role="radiogroup" aria-labelledby="l-budget">
+                  <label><input type="radio" name="budget" value="Free slot, cash is busy elsewhere right now" required><span>The free slot, please. My cash is busy elsewhere right now</span></label>
+                  <label><input type="radio" name="budget" value="Up to N50,000"><span>Up to ₦50,000, if it's clearly worth it</span></label>
+                  <label><input type="radio" name="budget" value="N50,000 to N100,000"><span>₦50,000 to ₦100,000, for the right result</span></label>
+                  <label><input type="radio" name="budget" value="N100,000 or more"><span>₦100,000 or more. I want it done properly</span></label>
+                  <label><input type="radio" name="budget" value="Talk first"><span>Let's talk first, then I'll name a number</span></label>
+                </div>
+                <p class="hint">There's no wrong answer. It helps me suggest the right package for your business.</p>
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <span class="flabel" id="l-content">Could you send your logo, photos and a few words within 48 hours of hearing from me?</span>
+                <div class="chips one" role="radiogroup" aria-labelledby="l-content">
+                  <label><input type="radio" name="content" value="Yes, ready" required><span>Yes, it's ready</span></label>
+                  <label><input type="radio" name="content" value="Yes, need help"><span>Yes, with a little help</span></label>
+                  <label><input type="radio" name="content" value="Not yet"><span>Not yet, I need some time</span></label>
+                </div>
+                <p class="field-error"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="fstep" data-step="4" hidden>
+              <legend class="sr">Contact</legend>
+              <h3>How do I reach you?</h3><p class="stepsub">I reply on WhatsApp.</p>
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-whatsapp">WhatsApp number</label>
+                <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" required maxlength="20" placeholder="e.g. 0803 123 4567">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-email">Email <em>(optional)</em></label>
+                <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120">
+                <p class="field-error"></p>
+              </div>
+              <div class="field">
+                <label for="f-refer">Know another business that needs a website? <em>(optional)</em></label>
+                <input id="f-refer" name="referral" type="text" maxlength="160" placeholder="Their name, or their Instagram">
+              </div>
+              <div class="field">
+                <label class="check"><input type="checkbox" name="agree" value="yes" required><span>I've read the terms above. If I'm given a free slot, I'll give a short honest testimonial, let David show the site, and keep a small “Built by David John” credit in the footer.</span></label>
+                <p class="field-error"></p>
+              </div>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="hp_url" tabindex="-1" autocomplete="off"></label></div>
+
+            <div class="form-nav">
+              <button type="button" class="ghost-btn" id="back" hidden>Back</button>
+              <button type="submit" class="btn" id="next">Continue</button>
+            </div>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+
+          <div class="done" id="done" hidden tabindex="-1">
+            <h3>Application received</h3>
+            <p id="done-text"></p>
+            <p>While you wait, start collecting:</p>
+            <ul><li>Your logo</li><li>5 to 10 clear photos or short videos of your work</li><li>A few lines about the business</li><li>Any customer reviews you can share</li></ul>
+          </div>
+        </div>
+        <p class="wa">Prefer WhatsApp? <a href="https://wa.me/2348088792254" target="_blank" rel="noopener">Message me</a> on 0808 879 2254.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="big">David John</div>
+      <nav aria-label="Contact">
+        <a href="https://davidjohn.futurdevs.com">Portfolio</a>
+        <a href="https://wa.me/2348088792254" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://www.linkedin.com/in/davemcsavvy/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#apply" class="open-only">Apply</a>
+      </nav>
+    </div>
+    <div class="legal"><span>Founder, FuturDevs Tech Limited (RC 9436332) · Lagos, Nigeria</span><span>© 2026 David John</span></div>
+  </div>
+</footer>
+
+<script>
+/* ---- Programme settings: edit these two lines by hand ---- */
+var SLOTS_LEFT = 2;                              // free slots remaining. At 0 the page switches to the regular offer.
+var FORM_ENDPOINT = "/api/community/apply";  // same-origin function in api/community/apply.ts
+var WHATSAPP = "2348088792254";
+
+(function(){
+  var root=document.documentElement;
+  var W=['No','One','Two','Three','Four','Five'];
+  if(SLOTS_LEFT<=0) root.classList.add('full');
+  [].forEach.call(document.querySelectorAll('.slots-n'),function(e){ e.textContent=W[SLOTS_LEFT]||SLOTS_LEFT; });
+  if(SLOTS_LEFT===1) root.classList.add('slots-1');
+  var bl=document.getElementById('blank-line');
+  if(bl) bl.textContent=SLOTS_LEFT===1?'One from the group gets theirs free.':(W[SLOTS_LEFT]||SLOTS_LEFT)+' from the group get theirs free.';
+  var bt=document.getElementById('board-tag'); if(bt) bt.textContent=SLOTS_LEFT===1?'1 goes free':SLOTS_LEFT+' go free';
+  var fl=document.getElementById('free-line'); if(fl) fl.textContent=SLOTS_LEFT===1?'One from the group gets it free.':(W[SLOTS_LEFT]||SLOTS_LEFT)+' from the group get it free.';
+
+  var top=document.getElementById('top');
+  function onScroll(){ top.classList.toggle('scrolled',window.scrollY>8); }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+
+})();
+
+/* Application form */
+(function(){
+  var KEY='wp-draft';
+  var form=document.getElementById('apply-form');
+  if(!form) return;
+  var LAST=4;
+  var steps=[].slice.call(form.querySelectorAll('.fstep'));
+  var prog=[].slice.call(document.querySelectorAll('.progress li'));
+  var next=document.getElementById('next'), back=document.getElementById('back');
+  var status=document.getElementById('form-status');
+  var cur=1;
+
+  function collect(){
+    var d={};
+    [].forEach.call(form.elements,function(el){
+      if(!el.name||el.name==='hp_url') return;
+      if(el.type==='checkbox'||el.type==='radio'){ if(!el.checked) return; d[el.name]=d[el.name]?d[el.name]+', '+el.value:el.value; }
+      else d[el.name]=el.value;
+    });
+    return d;
+  }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(collect())); }catch(e){} }
+  function load(){ try{
+    var d=JSON.parse(localStorage.getItem(KEY)||'{}');
+    [].forEach.call(form.elements,function(el){
+      if(!el.name||!(el.name in d)) return;
+      if(el.type==='radio') el.checked=(d[el.name]===el.value);
+      else if(el.type==='checkbox') el.checked=d[el.name].split(', ').indexOf(el.value)>-1;
+      else el.value=d[el.name];
+    });
+  }catch(e){} }
+
+  var MSG={business:'Enter your business name.',type:'Choose the closest match.',what:'Add one short sentence about what you sell or do.',city:'Enter where the business is based.',years:'Choose one.',sixmonths:'Add a sentence or two.',help:'Add a sentence or two.',name:'Enter your name.',whatsapp:'Enter a WhatsApp number so I can reply.'};
+  function msg(el){
+    var v=el.validity,n=el.name;
+    if(el.type==='radio'&&v.valueMissing) return 'Choose one option.';
+    if(el.type==='checkbox'&&v.valueMissing) return 'Please tick this to apply.';
+    if(v.valueMissing) return MSG[n]||'Required.';
+    if(n==='whatsapp'&&el.value.replace(/\D/g,'').length<10) return 'That number looks short. Include the full number, e.g. 0803 123 4567.';
+    if(v.typeMismatch) return 'Check the email address, e.g. name@example.com.';
+    return '';
+  }
+  function check(el){
+    if(el.required&&(el.type==='text'||el.type==='textarea')&&el.value&&!el.value.trim()) el.value='';
+    if(el.name==='whatsapp') el.setCustomValidity(el.value&&el.value.replace(/\D/g,'').length<10?'short':'');
+    var f=el.closest('.field'); var m=el.checkValidity()?'':msg(el);
+    if(f){ f.classList.toggle('invalid',!!m); var e=f.querySelector('.field-error'); if(e) e.textContent=m; }
+    return !m;
+  }
+  form.addEventListener('blur',function(e){ if(e.target.matches('input[type=text],input[type=tel],input[type=email],select,textarea')&&e.target.value) check(e.target); },true);
+  function live(e){ var f=e.target.closest('.field'); if(f&&f.classList.contains('invalid')) check(e.target); save(); }
+  form.addEventListener('input',live); form.addEventListener('change',live);
+
+  function show(n){
+    cur=n;
+    steps.forEach(function(s){ s.hidden=(+s.dataset.step!==n); });
+    prog.forEach(function(p){ p.classList.toggle('on',+p.dataset.s<=n); if(+p.dataset.s===n) p.setAttribute('aria-current','step'); else p.removeAttribute('aria-current'); });
+    var sn=document.getElementById('stepnow'); if(sn) sn.textContent='step '+n+' of '+LAST;
+    back.hidden=(n===1);
+    next.textContent=(n===LAST)?'Send application':'Continue';
+  }
+  function validStep(n){
+    var ok=true,first=null,seen={};
+    [].forEach.call(steps[n-1].querySelectorAll('input,select,textarea'),function(el){
+      if(el.type==='radio'){ if(seen[el.name]) return; seen[el.name]=1; }
+      if(!check(el)){ ok=false; if(!first) first=el; }
+    });
+    if(first) first.focus();
+    return ok;
+  }
+  function toTop(){ document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'}); }
+  function focusStep(){ var f=steps[cur-1].querySelector('input:not([type=radio]):not([type=checkbox]),select,textarea')||steps[cur-1].querySelector('input'); if(f) f.focus({preventScroll:true}); }
+  back.addEventListener('click',function(){ show(cur-1); toTop(); focusStep(); });
+
+  function finish(text){
+    form.hidden=true; document.querySelector('.progress').hidden=true; var sn=document.getElementById('stepnow'); if(sn) sn.hidden=true;
+    document.getElementById('done-text').textContent=text;
+    var d=document.getElementById('done'); d.hidden=false; d.focus();
+    try{localStorage.removeItem(KEY)}catch(x){}
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!validStep(cur)) return;
+    if(cur<LAST){ show(cur+1); toTop(); focusStep(); return; }
+    var data=collect(); data.hp_url=form.elements.hp_url.value;
+    var first=data.name?data.name.split(' ')[0]:'';
+    var all=[].slice.call(form.querySelectorAll('input,select,textarea')); next.disabled=true; all.forEach(function(el){el.disabled=true}); status.textContent='Sending your application…';
+    fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+      .then(function(r){
+        if(r.status===410){ document.documentElement.classList.add('closed'); throw 'closed'; }
+        if(!r.ok) throw new Error(r.status);
+        finish('Thank you'+(first?', '+first:'')+'. I read every application and I will message you on WhatsApp.');
+      })
+      .catch(function(err){
+        if(err==='closed'){ status.textContent=''; return; }
+        status.innerHTML='That didn\'t send. Your answers are saved here, so try again in a moment, or message me on <a href="https://wa.me/'+WHATSAPP+'" target="_blank" rel="noopener">WhatsApp</a>.';
+      })
+      .then(function(){ next.disabled=false; all.forEach(function(el){el.disabled=false}); });
+  });
+
+  load(); show(1);
+})();
+</script>
+</body>
+</html>
